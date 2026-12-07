@@ -187,20 +187,22 @@ function placeOrder() {
   let total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
 let products = cart.map(item =>
-  item.name + " x " + item.quantity + " = Rs." + (item.price * item.quantity)
-).join("%0A");
+  item.name + " x " + item.quantity + " = Rs. " + (item.price * item.quantity)
+).join("\n");
 
-let message = "New GurviX Order%0A%0A" +
-  "Payment: " + encodeURIComponent(payment) + "%0A" +
-  "Name: " + encodeURIComponent(name) + "%0A" +
-  "Phone: " + encodeURIComponent(phone) + "%0A" +
-  "Address: " + encodeURIComponent(address) + "%0A" +
-  "City: " + encodeURIComponent(city) + "%0A" +
-  "PIN: " + encodeURIComponent(pin) + "%0A%0A" +
-  "Products:%0A" + products + "%0A%0A" +
-  "Total: Rs." + total;
+let payment = document.querySelector('input[name="payment"]:checked').value;
 
-window.open("https://wa.me/919521790503?text=" + message, "_blank");
+let message = "New GurviX Order\n\n" +
+  "Payment: " + payment + "\n" +
+  "Name: " + name + "\n" +
+  "Phone: " + phone + "\n" +
+  "Address: " + address + "\n" +
+  "City: " + city + "\n" +
+  "PIN: " + pin + "\n\n" +
+  "Products:\n" + products + "\n\n" +
+  "Total: Rs. " + total;
+
+window.open("https://wa.me/919521790503?text=" + encodeURIComponent(message), "_blank");
 } </script> <div id="checkout-box" style="background:#fff;padding:15px;margin:20px;border-radius:10px;">
   <h2>Checkout</h2>
   <p><strong>Payment Method</strong></p>
