@@ -191,6 +191,7 @@ let products = cart.map(item =>
 ).join("%0A");
 
 let message = "New GurviX Order%0A%0A" +
+  "Payment: " + encodeURIComponent(payment) + "%0A" +
   "Name: " + encodeURIComponent(name) + "%0A" +
   "Phone: " + encodeURIComponent(phone) + "%0A" +
   "Address: " + encodeURIComponent(address) + "%0A" +
@@ -202,6 +203,11 @@ let message = "New GurviX Order%0A%0A" +
 window.open("https://wa.me/919521790503?text=" + message, "_blank");
 } </script> <div id="checkout-box" style="background:#fff;padding:15px;margin:20px;border-radius:10px;">
   <h2>Checkout</h2>
+  <p><strong>Payment Method</strong></p>
+<label>
+  <input type="radio" name="payment" value="COD" checked>
+  Cash on Delivery (COD)
+</label>
   <input id="customer-name" placeholder="Your Name" style="width:100%;padding:10px;margin:5px 0;">
   <input id="customer-phone" placeholder="Mobile Number" type="tel" style="width:100%;padding:10px;margin:5px 0;">
   <textarea id="customer-address" placeholder="Full Delivery Address" style="width:100%;padding:10px;margin:5px 0;"></textarea>
