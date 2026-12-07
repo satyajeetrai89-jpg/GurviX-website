@@ -62,14 +62,14 @@ footer{background:#152e21;color:white;text-align:center;padding:30px}
 <img src="WhatsApp%20Image%202026-12-07%20at%207.57.18%20PM.jpeg" alt="Premium Makhana" style="width:100%; height:220px; object-fit:contain; border-radius:12px;"> <h3>Premium Makhana</h3>
   <p>250g | Light & Crunchy</p>
   <p><del>₹750</del> <strong>₹450</strong></p>
-  <button>Buy Now</button>
+  <button onclick="addToCart('Premium Makhana',450)">Buy Now</button>
 </div>
 
 <div class="card">
 <img src="WhatsApp%20Image%202026-12-07%20at%207.57.18%20PM%20(1).jpeg" alt="Premium Jaggery" style="width:100%; height:220px; object-fit:contain; border-radius:12px;"> <h3>Premium Jaggery</h3>
   <p>500g | Natural & Pure</p>
   <p><del>₹225</del> <strong>₹85</strong></p>
-  <button>Buy Now</button>
+  <button onclick="addToCart('Premium Jaggery',85)">Buy Now</button>
 </div>
 <div class="card"><h3>Cashews</h3><p>Rich & Delicious</p></div>
 <div class="card"><h3>Almonds</h3><p>Healthy & Tasty</p></div>
@@ -110,6 +110,29 @@ footer{background:#152e21;color:white;text-align:center;padding:30px}
 <p>Premium Dry Fruits & Healthy Snacks</p>
 <p>© 2026 GurviX. All Rights Reserved.</p>
 </footer>
+<div id="cart-box" style="background:#fff8e8;padding:15px;margin:20px;border-radius:10px;">
+  <h2>🛒 My Cart</h2>
+  <p id="cart-count">Cart में 0 Products</p>
+  <div id="cart-items"></div>
+  <h3 id="cart-total">Total: ₹0</h3>
+<script>
+let cart = [];
 
+function addToCart(name, price) {
+  cart.push({name: name, price: price});
+  showCart();
+}
+
+function showCart() {
+  document.getElementById("cart-count").innerText =
+    "Cart में " + cart.length + " Products";
+
+  document.getElementById("cart-items").innerHTML =
+    cart.map(item => "<p>" + item.name + " - ₹" + item.price + "</p>").join("");
+
+  let total = cart.reduce((sum, item) => sum + item.price, 0);
+  document.getElementById("cart-total").innerText = "Total: ₹" + total;
+}
+</script> </div>
 </body>
 </html>
