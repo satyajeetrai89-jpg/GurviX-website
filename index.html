@@ -162,6 +162,37 @@ function showCart() {
   let total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   document.getElementById("cart-total").innerText = "Total: ₹" + total;
 }
-</script> </div>
+function placeOrder() {
+  let name = document.getElementById("customer-name").value.trim();
+  let phone = document.getElementById("customer-phone").value.trim();
+  let address = document.getElementById("customer-address").value.trim();
+  let city = document.getElementById("customer-city").value.trim();
+  let pin = document.getElementById("customer-pin").value.trim();
+
+  if (cart.length === 0) {
+    alert("Please add products to cart");
+    return;
+  }
+
+  if (!name || !phone || !address || !city || !pin) {
+    alert("Please fill all details");
+    return;
+  }
+
+  if (!/^[6-9]\d{9}$/.test(phone)) {
+    alert("Please enter a valid 10 digit mobile number");
+    return;
+  }
+
+  alert("Thank you " + name + "! Your order details are ready. Please contact GurviX to confirm your order.");
+} </script> <div id="checkout-box" style="background:#fff;padding:15px;margin:20px;border-radius:10px;">
+  <h2>Checkout</h2>
+  <input id="customer-name" placeholder="Your Name" style="width:100%;padding:10px;margin:5px 0;">
+  <input id="customer-phone" placeholder="Mobile Number" type="tel" style="width:100%;padding:10px;margin:5px 0;">
+  <textarea id="customer-address" placeholder="Full Delivery Address" style="width:100%;padding:10px;margin:5px 0;"></textarea>
+  <input id="customer-city" placeholder="City" style="width:100%;padding:10px;margin:5px 0;">
+  <input id="customer-pin" placeholder="PIN Code" type="number" style="width:100%;padding:10px;margin:5px 0;">
+  <button onclick="placeOrder()">Place Order</button>
+</div>
 </body>
 </html>
