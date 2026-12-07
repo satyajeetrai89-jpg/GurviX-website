@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GurviX | Premium Dry Fruits</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#29251d;background:#fff}
+.top{background:#173d2c;color:white;text-align:center;padding:10px;font-size:13px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 6%;border-bottom:1px solid #eee}
+.logo{font-size:30px;font-weight:bold;color:#17442e}
+nav a{margin:0 12px;text-decoration:none;color:#333;font-size:14px}
+.icons{font-size:20px}
+.hero{background:#f3ead8;padding:65px 8%;display:flex;align-items:center;justify-content:space-between;gap:25px;flex-wrap:wrap}
+.hero h1{font-size:44px;color:#17442e;margin:0 0 15px}
+.hero p{font-size:17px;line-height:1.7}
+.hero button,.shop{background:#17442e;color:white;border:0;padding:14px 27px;border-radius:3px;cursor:pointer}
+.hero img{width:100%;max-width:390px;border-radius:12px}
+.section{padding:45px 6%;text-align:center}
+.section h2{font-size:30px;color:#17442e}
+.categories,.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:30px}
+.item{background:#faf7f0;padding:22px;border-radius:8px}
+.item img{width:100%;height:150px;object-fit:cover;border-radius:6px}
+.item h3{margin-bottom:8px}
+.price{font-weight:bold;color:#17442e}
+.banner{background:#17442e;color:white;text-align:center;padding:45px 15px}
+footer{background:#182d22;color:white;padding:35px 6%;text-align:center}
+@media(max-width:600px){
+header{flex-wrap:wrap;gap:15px}
+nav{width:100%;display:flex;flex-wrap:wrap;gap:10px}
+nav a{margin:0}
+.hero h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<div class="top">WELCOME TO GURVIX | PREMIUM QUALITY DRY FRUITS</div>
+
+<header>
+<div class="logo">GurviX</div>
+<nav>
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#about">About Us</a>
+</nav>
+<div class="icons">♡ &nbsp; 🛒</div>
+</header>
+
+<section class="hero">
+<div>
+<h1>Nature's Goodness<br>In Every Bite</h1>
+<p>Discover premium quality dry fruits and makhana.<br>Freshness, taste and quality you can trust.</p>
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
+</div>
+<img src="https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=800" alt="Premium dry fruits">
+</section>
+
+<section class="section" id="categories">
+<h2>Shop By Category</h2>
+<p>Explore our premium collection</p>
+<div class="categories">
+<div class="item"><h3>Premium Makhana</h3><p>Light & Crunchy</p></div>
+<div class="item"><h3>Cashews</h3><p>Rich & Delicious</p></div>
+<div class="item"><h3>Almonds</h3><p>Healthy & Tasty</p></div>
+<div class="item"><h3>Raisins</h3><p>Naturally Sweet</p></div>
+<div class="item"><h3>Pistachios</h3><p>Premium Quality</p></div>
+</div>
+</section>
+
+<section class="section" id="products">
+<h2>Our Best Sellers</h2>
+<p>Handpicked goodness for you</p>
+<div class="products">
+<div class="item">
+<img src="https://images.unsplash.com/photo-1608797178974-15b35a64ede9?w=400" alt="Makhana">
+<h3>Premium Makhana</h3><p class="price">Coming Soon</p>
+</div>
+<div class="item">
+<img src="https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400" alt="Almonds">
+<h3>Premium Almonds</h3><p class="price">Coming Soon</p>
+</div>
+<div class="item">
+<img src="https://images.unsplash.com/photo-1536591375667-fae9a6e6d9c7?w=400" alt="Cashews">
+<h3>Premium Cashews</h3><p class="price">Coming Soon</p>
+</div>
+</div>
+</section>
+
+<section class="banner" id="about">
+<h2>Quality You Can Trust</h2>
+<p>GurviX by Raghuveer Lifecare</p>
+</section>
+
+<footer>
+<h2>GurviX</h2>
+<p>Premium Dry Fruits & Healthy Snacks</p>
+<p>© 2026 GurviX. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
