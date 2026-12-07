@@ -116,21 +116,50 @@ footer{background:#152e21;color:white;text-align:center;padding:30px}
   <div id="cart-items"></div>
   <h3 id="cart-total">Total: ₹0</h3>
 <script>
-let cart = [];
+let cart = [];function addToCart(name, price) {
+  let item = cart.find(p => p.name === name);
 
-function addToCart(name, price) {
-  cart.push({name: name, price: price});
+  if (item) {
+    item.quantity++;
+  } else {
+    cart.push({name: name, price: price, quantity: 1});
+  }
+
+  showCart();
+}
+
+function changeQty(name, amount) {
+  let item = cart.find(p => p.name === name);
+  if (!item) return;
+
+  item.quantity += amount;
+
+  if (item.quantity <= 0) {
+    cart = cart.filter(p => p.name !== name);
+  }
+
+  showCart();
+}
+
+function removeItem(name) {
+  cart = cart.filter(p => p.name !== name);
   showCart();
 }
 
 function showCart() {
   document.getElementById("cart-count").innerText =
-    "Cart में " + cart.length + " Products";
+    "Cart में " + cart.reduce((sum, item) => sum + item.quantity, 0) + " Products";
 
   document.getElementById("cart-items").innerHTML =
-    cart.map(item => "<p>" + item.name + " - ₹" + item.price + "</p>").join("");
+    cart.map(item =>
+      `<p>${item.name} - ₹${item.price}
+      <button onclick="changeQty('${item.name}',-1)">−</button>
+      ${item.quantity}
+      <button onclick="changeQty('${item.name}',1)">+</button>
+      <button onclick="removeItem('${item.name}')">Remove</button></p>`
+    ).join("");
 
-  let total = cart.reduce((sum, item) => sum + item.price, 0);
+  let total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
   document.getElementById("cart-total").innerText = "Total: ₹" + total;
 }
 </script> </div>
